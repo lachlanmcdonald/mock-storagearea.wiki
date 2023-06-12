@@ -1,1 +1,3 @@
-Welcome to the mock-storagearea wiki!
+The **mock-storagearea** wiki provides additional documentation regarding the usage of the package, debugging and development, and any implementation details which might be important.
+
+For the most part, **mock-storagearea** is intended as a drop-in replacement for `chrome.storage`. Besides initialisation of the classes, the storage areas should function near-identically to those provided by Chrome.
