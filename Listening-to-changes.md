@@ -49,4 +49,4 @@ chrome.storage.onChanged.removeListener(callback);
 
 ## Notes
 
-- `onChangedFactory()` will return an `EventTarget` instance with the additional `addListener()` and `removeListener()` methods. The methods `addEventListener`, `removeEventListener`, `dispatch` and `dispatchEvent` should be ignored, as these do not appear on the Chrome API.
+- `onChangedFactory()` will return an `EventTarget` instance with the additional `addListener` and `removeListener` methods. The similar sounding `addEventListener`, `removeEventListener`, `dispatch` and `dispatchEvent` should be ignored, as these do not appear on the Chrome API.
