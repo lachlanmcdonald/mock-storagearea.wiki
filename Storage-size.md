@@ -1,4 +1,4 @@
-The size of an item is calculated as the string length of the key plus the string length of the [serialised value](https://github.com/lachlanmcdonald/mock-storagearea/wiki/Serialisation-&-deserialisation).
+The size of an item is calculated as the _string length of the key_ plus the _string length of the [serialised value](https://github.com/lachlanmcdonald/mock-storagearea/wiki/Serialisation-&-deserialisation)_.
 
 #### Notes
 
