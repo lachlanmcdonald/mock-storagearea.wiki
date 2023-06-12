@@ -16,6 +16,8 @@ __mock-storagearea__ will attempt to replicate the behaviours as observed in Chr
 | Undefined | Omitted | `null` | `null` | |
 | Functions | Omitted | `null` | Omitted | |
 
+## Notes
+
 It is assumed that Chrome serialises objects (where `typeof === "object"`) by only storing properties which are returned by [Object.getOwnPropertyNames](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyNames). This being the case, values which are normally serialisable into a primitive using `JSON.stringify` or `valueOf()` are instead serialised into `{}`.
 
 Therefore, the following formats cannot be meaningfully serialised:
@@ -32,7 +34,6 @@ The following types will throw a [TypeError](https://developer.mozilla.org/en-US
 
 - [BigInt]
 - [ArrayBuffer] or any type where [ArrayBuffer.isView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer/isView) returns `true`, such as [TypedArray] or [DataView]
-
 
 [StorageArea]: https://developer.chrome.com/docs/extensions/reference/storage/
 [Map]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map
