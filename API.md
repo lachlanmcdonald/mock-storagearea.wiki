@@ -20,7 +20,7 @@ import { SyncStorageArea } from '@lachlanmcdonald/mock-storagearea';
 
 ## Constructor
 
-Chrome's storage area are initialised with the extension and accept no configuration. However, for testing and development purposes, you can override some of the **mock-storagearea** internals during initialisation:
+Chrome's storage areas are initialised with the extension, based on the extension's permissions, and do not accept any configuration. However, for testing and development purposes, you can override some of the **mock-storagearea** internals during initialisation:
 
 ```ts
 constructor(payload?: Payload, quotas?: Quotas, serialiser?: SerialiserFunction, deserialiser?: DeserialiserFunction)
