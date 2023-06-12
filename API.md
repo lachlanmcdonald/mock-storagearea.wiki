@@ -1,6 +1,6 @@
 For the most part, the **mock-storagearea** utilises the same API as Chrome's [StorageArea], with a few notable differences:
 
-# StorageArea
+# Storage areas
 
 **mock-storagearea** provides the four storage area implementations:
 
