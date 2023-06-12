@@ -21,9 +21,12 @@ import { SyncStorageArea } from '@lachlanmcdonald/mock-storagearea';
 
 Storage area's do not have any members. However, for testing and development purposes, the following members are available on the each storage area instance: 
 
-- **__unsafeInternalStore**: The internal store, see [Store](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/Store.ts). The internals of this member may change and should not be written or read directly and is only included for debugging. To export the store, you should use the API: `storageArea.get(null)`
-- **__eventTargets**: A internal set of [OnChangedEventTarget](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/OnChangedEventTarget.ts)'s, which are used to handle the `onChanged` events. The internals of this member may change and should not be written or read directly and is only included for debugging. See [onChanged]().
-- **__quotas**: An internal view of the quotas currently set on the storage area, and any quota cache's used for enforcing those quotas.
+> The internals of these members are included for debugging purposes only and are likely to change change.
+
+- **__unsafeInternalStore**: The internal store, see [Store](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/Store.ts). To export the store, you should use the API: `storageArea.get(null)`
+- **__eventTargets**: A internal set of [OnChangedEventTarget](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/OnChangedEventTarget.ts)'s, which are used to handle the `onChanged` events. See [onChanged]().
+- **__quotas**: An internal view of the quotas currently set on the storage area and the cache used for enforcing those quotas.
+
 ## Constructor
 
 Chrome's storage area are initialised with the extension and accept no configuration. However, for testing and development purposes, you can override some of the **mock-storagearea** internals during initialisation:
