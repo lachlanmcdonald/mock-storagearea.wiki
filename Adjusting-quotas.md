@@ -8,7 +8,7 @@ const syncStorageArea = new SyncStorageArea(null, {
 
 #### Notes:
 
-- Quotas are only enforced on operations which modify the _Storage Area_, such as `set()`, `clear()` or `remove()`. As such, it is possible to initialise a _Storage Area_ with an initial payload which already exceeds one or more quotas.
+- Quotas are only enforced on operations which modify the _Storage Area_, such as `set()`, `clear()` or `remove()`. As such, it is possible to initialise a _Storage Area_ with an initial payload which already exceeds one or more quotas. Doing so will not throw an exception.
 - When an operation would exceed multiple quotas, only the first quota to be exceed will throw an exception. The order of quotas is undefined.
 - Time-based quotas are set to the local timezone.
 - `MAX_SUSTAINED_WRITE_OPERATIONS_PER_MINUTE` has no affect but included for completeness.
