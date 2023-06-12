@@ -35,19 +35,20 @@ Storage area's do not have any members. However, for testing and development pur
 > The internals of these members are included for debugging purposes only and are likely to change change.
 
 - **__unsafeInternalStore**: The internal store, see [Store](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/Store.ts). To export the store, you should use the API: `storageArea.get(null)`
-- **__eventTargets**: A internal set of [OnChangedEventTarget](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/OnChangedEventTarget.ts)'s, which are used to handle the `onChanged` events. See [onChanged]().
+- **__eventTargets**: A internal set of [OnChangedEventTarget](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/OnChangedEventTarget.ts)'s, which are used to handle the `onChanged` events. See: [Listening to changes](https://github.com/lachlanmcdonald/mock-storagearea/wiki/Listening-to-changes).
 - **__quotas**: An internal view of the quotas currently set on the storage area and the cache used for enforcing those quotas.
 - **__areaName**: The storage area's namespace as it appears in `onChanged` events.
 
 
-# onChangedFactory
+# onChanged
 
-The `onChangedFactory` binds listeners to a storage area which are notified when the storage area is modified. See: [onChanged]().
+To stimulated the behaviour of `chrome.storage.onChanged` and listen for changes to one or more storage areas, use the `onChangedFactory` utility function.
+
+> See: [Listening to changes](https://github.com/lachlanmcdonald/mock-storagearea/wiki/Listening-to-changes)
 
 # Notes
 
-- Calls to `setAccessLevel()` will have no affect
-
+- Calls to `setAccessLevel()` intentionally have no affect.
 
 [StorageArea]: https://developer.chrome.com/docs/extensions/reference/storage/#type-StorageArea
 [quota]: https://github.com/lachlanmcdonald/mock-storagearea/wiki/Adjusting-quotas
