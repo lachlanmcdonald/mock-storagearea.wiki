@@ -39,7 +39,23 @@ The following types will throw a [TypeError](https://developer.mozilla.org/en-US
 
 # Writing your own serialiser
 
-You can change the serialiser and deserialiser functions used by the storage area as part of its [constructor](https://github.com/lachlanmcdonald/mock-storagearea/wiki/API#storage-areas).
+You can change the serialiser and deserialiser functions on a per storage area basis during [initialisation](https://github.com/lachlanmcdonald/mock-storagearea/wiki/API#storage-areas).
+
+The `SerialiserFunction` and `DeserialiserFunction` have the following signature:
+
+```ts
+type SerialiserFunction = (value: unknown, parentIsArray?: boolean, parentIsObject?: boolean) => string | null
+type DeserialiserFunction = (value: string) => any
+```
+
+`SerialiserFunction` accepts a value to serialise, `value`, and a flag as to whether that value is an immediate element of an array (`parentIsArray`) or an immediate property on an object (`parentIsObject`). The `SerialiserFunction` must return either a string or `null`:
+
+- If a string is returned, the property has been successfully serialised, and the value will be stored in the storage area.
+- If `null` is returned, the property will be omitted (or otherwise cannot be serialised).
+
+`DeserialiserFunction` accepts a string and returns the original value.
+
+`SerialiserFunction` and `DeserialiserFunction` may also throw exceptions, which will reject the underlying operation (such as `set()` or `get()`). It is best practice to only throw exceptions where the browser would also throw exceptions. Input sanitisation should not be handled from within `SerialiserFunction` and `DeserialiserFunction`, as these cannot be overwritten within a Chrome extension.
 
 [StorageArea]: https://developer.chrome.com/docs/extensions/reference/storage/
 [Map]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map
