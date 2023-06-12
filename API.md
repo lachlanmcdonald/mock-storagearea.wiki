@@ -9,23 +9,11 @@ import { LocalStorageArea } from '@lachlanmcdonald/mock-storagearea';
 import { ManagedStorageArea } from '@lachlanmcdonald/mock-storagearea';
 import { SessionStorageArea } from '@lachlanmcdonald/mock-storagearea';
 import { SyncStorageArea } from '@lachlanmcdonald/mock-storagearea';
-````
-
-### Notes
+```
 
 - __LocalStorageArea__ and __SessionStorageArea__ are functionally identical and both implement a quota on the entire storage area.
 - __ManagedStorageArea__ is read-only and attempt to mutate the storage will throw an error. The contents of the __ManagedStorageArea__ can only be specified during initialisation. __ManagedStorageArea__ does not have a quota, and overwriting the quota on the instance will have no effect.
 - __SyncStorageArea__ enforces the most quotas on the storage area, including a per-item quota, maximum number of items, and limits on the number of write operations per minute and hour.
-
-## Members
-
-Storage area's do not have any members. However, for testing and development purposes, the following members are available on the each storage area instance: 
-
-> The internals of these members are included for debugging purposes only and are likely to change change.
-
-- **__unsafeInternalStore**: The internal store, see [Store](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/Store.ts). To export the store, you should use the API: `storageArea.get(null)`
-- **__eventTargets**: A internal set of [OnChangedEventTarget](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/OnChangedEventTarget.ts)'s, which are used to handle the `onChanged` events. See [onChanged]().
-- **__quotas**: An internal view of the quotas currently set on the storage area and the cache used for enforcing those quotas.
 
 ## Constructor
 
@@ -39,6 +27,27 @@ constructor(payload?: Payload, quotas?: Quotas, serialiser?: SerialiserFunction,
 - **quota**: Overwrites the [quota constraints][quota] on the storage. The default quotas are set based on the storage area type.
 - **serialiser**: The function used to [serialise values][serialisation-deserialisation] before being stored in the storage area. If omitted, the [default serialiser](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/utils.ts#L36) is used. If a non-default serialiser is used, the [storage size calculations](https://github.com/lachlanmcdonald/mock-storagearea/wiki/Storage-size) may be incorrect.
 - **deserialiser**: The function used to [deserialise values][serialisation-deserialisation] values as they are retrieved from the storage area. If omitted, the [default deserialiser](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/utils.ts#L94) is used.
+
+## Members
+
+Storage area's do not have any members. However, for testing and development purposes, the following members are available on the each storage area instance: 
+
+> The internals of these members are included for debugging purposes only and are likely to change change.
+
+- **__unsafeInternalStore**: The internal store, see [Store](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/Store.ts). To export the store, you should use the API: `storageArea.get(null)`
+- **__eventTargets**: A internal set of [OnChangedEventTarget](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/OnChangedEventTarget.ts)'s, which are used to handle the `onChanged` events. See [onChanged]().
+- **__quotas**: An internal view of the quotas currently set on the storage area and the cache used for enforcing those quotas.
+- **__areaName**: The storage area's namespace as it appears in `onChanged` events.
+
+
+# onChangedFactory
+
+The `onChangedFactory` binds listeners to a storage area which are notified when the storage area is modified. See: [onChanged]().
+
+# Notes
+
+- Calls to `setAccessLevel()` will have no affect
+
 
 [StorageArea]: https://developer.chrome.com/docs/extensions/reference/storage/#type-StorageArea
 [quota]: https://github.com/lachlanmcdonald/mock-storagearea/wiki/Adjusting-quotas
