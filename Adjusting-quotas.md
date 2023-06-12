@@ -14,4 +14,4 @@ const syncStorageArea = new SyncStorageArea(null, {
 - `MAX_SUSTAINED_WRITE_OPERATIONS_PER_MINUTE` has no affect but included for completeness.
 - To disable a quota, set its value to `Infinity`
 - Quotes can be applied to any Storage Area, but logically you should only set a quota on a Storage Area which would normally have that quota.
-
+- For quotas, see [Constants.ts](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/Constants.ts)
