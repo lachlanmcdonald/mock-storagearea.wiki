@@ -1,8 +1,8 @@
-Chrome's provides the `chrome.storage.onChanged` mechanism to listen to changes to any of the storage area's which the extension has permission to access. **mock-storagearea** provides the same functionality, but first must be initialised.
+Chrome provides the `chrome.storage.onChanged` mechanism to listen to changes to any of the storage area's which the extension has permission to access. **mock-storagearea** provides the same functionality, but it first must be initialised.
 
-Pass the active storage area's to the `onChangedFactory` function, i.e.:
+To do so, pass the active storage area's to the `onChangedFactory` function. You only need to pass storage area's which you are using, but may pass as few or as many as you choose:
 
-```ts
+```typescript
 import { onChangedFactory, LocalStorageArea, SyncStorageArea } from '@lachlanmcdonald/mock-storagearea';
 
 const localStorageArea = new LocalStorageArea();
@@ -17,10 +17,36 @@ const chrome = {
 };
 ```
 
-- Events can be listened to via the regular API, i.e. `chrome.storage.onChanged.addListener()`.
-- Callbacks can be removed with: `chrome.storage.onChanged.removeListener()`.
+Then to listen for change events:
+
+```typescript
+const callback = (changes: object, namespace: string) => {
+	// ...
+}
+
+chrome.storage.onChanged.addListener(callback);
+```
+
+As per the [Chrome documentation](https://developer.chrome.com/docs/extensions/reference/storage/#event-onChanged), changes will be of the type:
+
+```typescript
+type Changes = {
+	[key: string]: {
+		oldValue: any,
+		newValue: any,
+	}
+}
+```
+
+- When a value is added, `oldValue` will be `undefiend`.
+- When a value is removed, `newValue` will be `undefined`.
+
+Callbacks can be removed with:
+
+```typescript
+chrome.storage.onChanged.removeListener(callback);
+```
 
 ## Notes
 
-- If a value is removed the `newValue` property will be `undefined`. Conversely, if a value is added, the `oldValue` property will be `undefined`.
 - `onChangedFactory()` will return an `EventTarget` instance with the additional `addListener()` and `removeListener()` methods. The methods `addEventListener`, `removeEventListener`, `dispatch` and `dispatchEvent` should be ignored, as these do not appear on the Chrome API.
