@@ -11,12 +11,19 @@ import { SessionStorageArea } from '@lachlanmcdonald/mock-storagearea';
 import { SyncStorageArea } from '@lachlanmcdonald/mock-storagearea';
 ````
 
-#### Notes
+### Notes
 
 - __LocalStorageArea__ and __SessionStorageArea__ are functionally identical and both implement a quota on the entire storage area.
 - __ManagedStorageArea__ is read-only and attempt to mutate the storage will throw an error. The contents of the __ManagedStorageArea__ can only be specified during initialisation. __ManagedStorageArea__ does not have a quota, and overwriting the quota on the instance will have no effect.
 - __SyncStorageArea__ enforces the most quotas on the storage area, including a per-item quota, maximum number of items, and limits on the number of write operations per minute and hour.
 
+## Members
+
+Storage area's do not have any members. However, for testing and development purposes, the following members are available on the each storage area instance: 
+
+- **__unsafeInternalStore**: The internal store, see [Store.ts](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/Store.ts). The internals of this member may change and should not be written or read directly and is only included for debugging. To export the store, you should use the API: `storageArea.get(null)`
+- **__eventTargets**: A internal set of [OnChangedEventTarget.ts](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/OnChangedEventTarget.ts), which are used to handle the `onChanged` events. The internals of this member may change and should not be written or read directly and is only included for debugging. See [onChanged]().
+- **__quotas**: An internal view of the quotas currently set on the storage area, and any quota cache's used for enforcing those quotas.
 ## Constructor
 
 Chrome's storage area are initialised with the extension and accept no configuration. However, for testing and development purposes, you can override some of the **mock-storagearea** internals during initialisation:
