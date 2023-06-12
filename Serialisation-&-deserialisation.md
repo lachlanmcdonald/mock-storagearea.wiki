@@ -1,3 +1,5 @@
+# Serialisation in Chrome
+
 The serialisation behaviour of a [chrome.storage][StorageArea] is often inconsistent with other serialisation techniques (i.e. `JSON.stringify`) or when compared to the available documentation.
 
 __mock-storagearea__ will attempt to replicate the behaviours as observed in Chrome, as defined below:
@@ -34,6 +36,10 @@ The following types will throw a [TypeError](https://developer.mozilla.org/en-US
 
 - [BigInt]
 - [ArrayBuffer] or any type where [ArrayBuffer.isView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer/isView) returns `true`, such as [TypedArray] or [DataView]
+
+# Writing your own serialiser
+
+You can change the serialiser and deserialiser functions used by the storage area as part of its [constructor](https://github.com/lachlanmcdonald/mock-storagearea/wiki/API#storage-areas).
 
 [StorageArea]: https://developer.chrome.com/docs/extensions/reference/storage/
 [Map]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map
