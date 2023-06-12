@@ -1,6 +1,6 @@
 Chrome provides the `chrome.storage.onChanged` mechanism to listen to changes to any of the storage area's which the extension has permission to access. **mock-storagearea** provides the same functionality, but it first must be initialised.
 
-To do so, pass the active storage area's to the `onChangedFactory` function. You only need to pass storage area's which you are using, but may pass as few or as many as you choose:
+To do so, pass the active storage areas to the `onChangedFactory` function. You only need to pass storage areas which you are using, but may pass as few or as many as you choose:
 
 ```typescript
 import { onChangedFactory, LocalStorageArea, SyncStorageArea } from '@lachlanmcdonald/mock-storagearea';
