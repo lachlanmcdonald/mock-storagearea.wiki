@@ -27,7 +27,7 @@ constructor(payload?: Payload, quotas?: Quotas, serialiser?: SerialiserFunction,
 ```
 
 - **payload**: Populates the store with existing values. The value of the payload parameter should be one that is accepted by the [Map constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/Map), or `null` or `[]` for an empty store.
-- **quota**: Overwrites the [quota constraints][quota] on the storage. The default quotas are set based on the storage area type.
+- **quota**: Overwrites the [quota constraints][quota] on the storage. These values are merged on top of the existing default quotas. For that reason, you only need to specify the quotas you wish to change.
 - **serialiser**: The function used to [serialise values][serialisation-deserialisation] before being stored in the storage area. If omitted, the [default serialiser](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/utils.ts#L36) is used. If a non-default serialiser is used, the [storage size calculations](https://github.com/lachlanmcdonald/mock-storagearea/wiki/Storage-size) may be incorrect.
 - **deserialiser**: The function used to [deserialise values][serialisation-deserialisation] values as they are retrieved from the storage area. If omitted, the [default deserialiser](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/utils.ts#L94) is used.
 
