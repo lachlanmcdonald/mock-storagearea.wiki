@@ -2,4 +2,4 @@ The size of an item is calculated as the string length of the key plus the strin
 
 **Notes:**
 - The calculations are based off of the result of the serialisation function that was provided when initialising a Storage Area, or the default serialisation function if one was not provided.
-- This is not guaranteed to be accurate across browser implementations.
+- This calculation is not guaranteed to be accurate across browser implementations.
