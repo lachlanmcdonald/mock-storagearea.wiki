@@ -43,6 +43,10 @@ const k = new LocalStorageArea([
 ]);
 ```
 
+## Errors & exceptions
+
+Please note that the type of error and message thrown by **mock-storagearea** do not yet conform with the error types and messages thrown within Chrome or other browser environments.
+
 ## Members
 
 Storage area's do not have any members. However, for testing and development purposes, the following members are available on the each storage area instance: 
