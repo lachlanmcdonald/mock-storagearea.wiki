@@ -53,7 +53,7 @@ type DeserialiserFunction = (value: string) => any
 - If a string is returned, the property has been successfully serialised, and the value will be stored in the storage area.
 - If `null` is returned, the property will be omitted (or otherwise cannot be serialised).
 
-`DeserialiserFunction` accepts a string and returns the original value.
+`DeserialiserFunction` accepts a string and returns the original value. The `DeserialiserFunction` should not return a type which cannot be `SerialiserFunction`, i.e. `Map`.
 
 `SerialiserFunction` and `DeserialiserFunction` may also throw exceptions, which will reject the underlying operation (such as `set()` or `get()`). It is best practice to only throw exceptions where the browser would also throw exceptions. Input sanitisation should not be handled from within `SerialiserFunction` and `DeserialiserFunction`, as these cannot be overwritten within a Chrome extension.
 
