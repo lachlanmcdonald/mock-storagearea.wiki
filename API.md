@@ -54,6 +54,42 @@ Storage area's do not have any members. However, for testing and development pur
 - **__quotas**: An internal view of the quotas currently set on the storage area and the cache used for enforcing those quotas.
 - **__areaName**: The storage area's namespace as it appears in `onChanged` events.
 
+## Default values
+
+**mock-storagearea** will attempt to merge default values in the same manner in which Chrome merges defaults, performing a deep-merge of objects where appropriate:
+
+For instance, in Chrome, the following command:
+
+```js
+window.chrome.storage.local.set({
+	a: {
+		b: 123,
+		c: { d: 123 },
+	},
+}, () => {
+	window.chrome.storage.local.get({
+		a: {
+			c: { e: 4567 },
+		},
+	}, data => {
+		console.log(data);
+	});
+});
+```
+
+Will return:
+
+```
+{
+	"a": {
+		"b": 123,
+		"c": {
+			"d": 123,
+			"e": 4567
+		}
+	}
+}
+```
 
 # onChanged
 
