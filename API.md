@@ -11,9 +11,10 @@ import { SessionStorageArea } from '@lachlanmcdonald/mock-storagearea';
 import { SyncStorageArea } from '@lachlanmcdonald/mock-storagearea';
 ```
 
-- __LocalStorageArea__ and __SessionStorageArea__ are functionally identical and both implement a quota on the entire storage area.
-- __ManagedStorageArea__ is read-only and any attempt to mutate the storage will throw an error. 
+The only difference between these Storage Area's are the permissions and quotas which are enforced. As these are mocked interfaces, they do not make any assumptions about the _persistence of data_. If you wish to retain the data between executions, you will need to manage reading and writing the state, seperately. 
 
+- __LocalStorageArea__ and __SessionStorageArea__ are functionally identical and both implement a quota on the entire storage area.
+- __ManagedStorageArea__ is read-only and any attempt to mutate the storage will throw an error.
   - The contents of the __ManagedStorageArea__ can only be specified during initialisation.
   - __ManagedStorageArea__ does not have a quota, and overwriting the quota on the instance will have no effect.
 - __SyncStorageArea__ enforces the most quotas on the storage area, including a per-item quota, maximum number of items, and limits on the number of write operations per minute and hour.
