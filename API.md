@@ -70,18 +70,18 @@ For instance, in Chrome, the following command:
 
 ```js
 window.chrome.storage.local.set({
-	a: {
-		b: 123,
-		c: { d: 123 },
-	},
+  a: {
+    b: 123,
+    c: { d: 123 },
+  },
 }, () => {
-	window.chrome.storage.local.get({
-		a: {
-			c: { e: 4567 },
-		},
-	}, data => {
-		console.log(data);
-	});
+  window.chrome.storage.local.get({
+    a: {
+      c: { e: 4567 },
+    },
+  }, data => {
+    console.log(data);
+  });
 });
 ```
 
@@ -89,13 +89,13 @@ Will return:
 
 ```
 {
-	"a": {
-		"b": 123,
-		"c": {
-			"d": 123,
-			"e": 4567
-		}
-	}
+  "a": {
+    "b": 123,
+    "c": {
+      "d": 123,
+      "e": 4567
+    }
+  }
 }
 ```
 
