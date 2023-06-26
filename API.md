@@ -24,15 +24,18 @@ The only difference between these Storage Area's are the permissions and quotas 
 Chrome's storage areas are initialised with the extension, based on the extension's permissions, and do not accept any configuration. However, for testing and development purposes, you can override some of the **mock-storagearea** internals during initialisation:
 
 ```ts
-constructor(payload?: Payload, quotas?: Quotas, serialiser?: SerialiserFunction, deserialiser?: DeserialiserFunction)
+constructor(payload?: Payload,
+            quotas?: Quotas,
+            serialiser?: SerialiserFunction,
+            deserialiser?: DeserialiserFunction)
 ```
 
 - **payload**: Populates the store with existing values. The value of the payload parameter should be one that is accepted by the [Map constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/Map), or `null` or `[]` for an empty store. The values within the store must be pre-serialised, see below.
 - **quota**: Overwrites the [quota constraints][quota] on the storage. These values are merged on top of the existing default quotas. For that reason, you only need to specify the quotas you wish to change.
-- **serialiser**: The function used to [serialise values][serialisation-deserialisation] before being stored in the storage area. If omitted, the [default serialiser](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/utils/serialiser.ts) is used. If a non-default serialiser is used, the [storage size calculations](https://github.com/lachlanmcdonald/mock-storagearea/wiki/Storage-size) may be incorrect.
-- **deserialiser**: The function used to [deserialise values][serialisation-deserialisation] values as they are retrieved from the storage area. If omitted, the [default deserialiser](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/utils/serialiser.ts) is used.
+- **serialiser**: The function used to [serialise values][serialisation-deserialisation] before being stored in the storage area. If omitted, the [default serialiser][serialise] is used. If a non-default serialiser is used, the [storage size calculations](https://github.com/lachlanmcdonald/mock-storagearea/wiki/Storage-size) may be incorrect.
+- **deserialiser**: The function used to [deserialise values][serialisation-deserialisation] values as they are retrieved from the storage area. If omitted, the [default deserialiser][serialise] is used.
 
-The payload must be pre-serialised or you may encounter errors when they are retrieved and deserialised. To serialise a value, use [serialise()](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/utils.ts#L36):
+The payload must be pre-serialised or you may encounter errors when they are retrieved and deserialised. To serialise a value, use [serialise()][serialise]:
 
 ```typescript
 import { serialise, LocalStorageArea } from '@lachlanmcdonald/mock-storagearea';
@@ -106,6 +109,7 @@ To stimulated the behaviour of `chrome.storage.onChanged` and listen for changes
 
 - Calls to `setAccessLevel()` intentionally have no affect.
 
+[serialise]: https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/utils/serialiser.ts
 [StorageArea]: https://developer.chrome.com/docs/extensions/reference/storage/#type-StorageArea
 [quota]: https://github.com/lachlanmcdonald/mock-storagearea/wiki/Adjusting-quotas
 [serialisation-deserialisation]: https://github.com/lachlanmcdonald/mock-storagearea/wiki/Serialisation-&-deserialisation
