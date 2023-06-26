@@ -15,4 +15,4 @@ const syncStorageArea = new SyncStorageArea(null, {
 - Time-based quotas are set to the local timezone.
 - `MAX_SUSTAINED_WRITE_OPERATIONS_PER_MINUTE` has no affect but included for completeness.
 - To disable a quota, set its value to `Infinity`
-- Quotes can be applied to any Storage Area, but logically you should only set a quota on a Storage Area which would normally have that quota.
+- Quotes can be applied to any _Storage Area_, but logically you should only set a quota on a _Storage Area_ which would normally have that quota.
