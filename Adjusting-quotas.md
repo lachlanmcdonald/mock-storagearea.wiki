@@ -8,7 +8,7 @@ const syncStorageArea = SyncStorageArea(null, {
 
 > For default quotas, see [Constants.ts](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/Constants.ts)
 
-#### Notes
+**Notes**
 
 - Quotas are only enforced on operations which modify the _Storage Area_, such as `set()`, `clear()` or `remove()`. As such, it is possible to initialise a _Storage Area_ with an initial payload which already exceeds one or more quotas. Doing so will not throw an exception.
 - When an operation would exceed multiple quotas, only the first quota to be exceeded will throw an exception. There is no intended order to which exception is thrown first.
