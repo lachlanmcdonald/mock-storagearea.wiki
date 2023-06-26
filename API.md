@@ -5,10 +5,10 @@ For the most part, the **mock-storagearea** utilises the same API as Chrome's [S
 **mock-storagearea** provides the four storage area implementations:
 
 ```ts
-import { LocalStorageArea } from '@lachlanmcdonald/mock-storagearea';
-import { ManagedStorageArea } from '@lachlanmcdonald/mock-storagearea';
 import { SessionStorageArea } from '@lachlanmcdonald/mock-storagearea';
+import { LocalStorageArea } from '@lachlanmcdonald/mock-storagearea';
 import { SyncStorageArea } from '@lachlanmcdonald/mock-storagearea';
+import { ManagedStorageArea } from '@lachlanmcdonald/mock-storagearea';
 ```
 
 The only difference between these Storage Area's are the permissions and quotas which are enforced. As these are mocked interfaces, they do not make any assumptions about the _persistence of data_. If you wish to retain the data between executions, you will need to manage reading and writing the state, separately. 
