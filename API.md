@@ -11,7 +11,7 @@ import { SessionStorageArea } from '@lachlanmcdonald/mock-storagearea';
 import { SyncStorageArea } from '@lachlanmcdonald/mock-storagearea';
 ```
 
-The only difference between these Storage Area's are the permissions and quotas which are enforced. As these are mocked interfaces, they do not make any assumptions about the _persistence of data_. If you wish to retain the data between executions, you will need to manage reading and writing the state, seperately. 
+The only difference between these Storage Area's are the permissions and quotas which are enforced. As these are mocked interfaces, they do not make any assumptions about the _persistence of data_. If you wish to retain the data between executions, you will need to manage reading and writing the state, separately. 
 
 - __LocalStorageArea__ and __SessionStorageArea__ are functionally identical and both implement a quota on the entire storage area.
 - __ManagedStorageArea__ is read-only and any attempt to mutate the storage will throw an error.
@@ -29,8 +29,8 @@ constructor(payload?: Payload, quotas?: Quotas, serialiser?: SerialiserFunction,
 
 - **payload**: Populates the store with existing values. The value of the payload parameter should be one that is accepted by the [Map constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/Map), or `null` or `[]` for an empty store. The values within the store must be pre-serialised, see below.
 - **quota**: Overwrites the [quota constraints][quota] on the storage. These values are merged on top of the existing default quotas. For that reason, you only need to specify the quotas you wish to change.
-- **serialiser**: The function used to [serialise values][serialisation-deserialisation] before being stored in the storage area. If omitted, the [default serialiser](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/utils.ts#L36) is used. If a non-default serialiser is used, the [storage size calculations](https://github.com/lachlanmcdonald/mock-storagearea/wiki/Storage-size) may be incorrect.
-- **deserialiser**: The function used to [deserialise values][serialisation-deserialisation] values as they are retrieved from the storage area. If omitted, the [default deserialiser](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/utils.ts#L94) is used.
+- **serialiser**: The function used to [serialise values][serialisation-deserialisation] before being stored in the storage area. If omitted, the [default serialiser](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/utils/serialiser.ts) is used. If a non-default serialiser is used, the [storage size calculations](https://github.com/lachlanmcdonald/mock-storagearea/wiki/Storage-size) may be incorrect.
+- **deserialiser**: The function used to [deserialise values][serialisation-deserialisation] values as they are retrieved from the storage area. If omitted, the [default deserialiser](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/utils/serialiser.ts) is used.
 
 The payload must be pre-serialised or you may encounter errors when they are retrieved and deserialised. To serialise a value, use [serialise()](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/utils.ts#L36):
 
