@@ -4,37 +4,38 @@ The serialisation behaviour of a [chrome.storage][StorageArea] is often inconsis
 
 __mock-storagearea__ will attempt to replicate the behaviours as observed in Chrome, as defined below:
 
-| Type | Stored directly | An an array element | As an object property | Notes |
-| ----- | ----- | ----- | ----- | ----- |
-| Number | As-is | As-is | As-is | Negative zero is not retained. |
-| Strings | As-is | As-is | As-is | |
-| Booleans | As-is | As-is | As-is | |
-| Null | As-is | As-is | As-is | |
-| Arrays | As-is | As-is | As-is | Each element in the array is serialised based on the _"An an array element"_ column. |
-| Objects | As-is | As-is | As-is | Each property in the object is serialised based on the _"As an object property"_ column. See notes below. |
-| Infinity | Omitted | `null` | `null` | |
-| NaN | Omitted | `null` | `null` | |
-| Symbol | Omitted | `null` | `null` | |
-| Undefined | Omitted | `null` | `null` | |
-| Functions | Omitted | `null` | Omitted | |
+The following primitives are serialised unchanged:
 
-#### Notes
+- Number (including zero)
+- String (including empty strings)
+- `true` and `false`
+- `null`
 
-It is assumed that Chrome serialises objects (where `typeof === "object"`) by only storing properties which are returned by [Object.getOwnPropertyNames](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyNames). This being the case, values which are normally serialisable into a primitive using `JSON.stringify` or `valueOf()` are instead serialised into `{}`.
+The following primitives are serialised unchanged but the values within may change:
 
-Therefore, the following formats cannot be meaningfully serialised:
+- Arrays
+- Objects
 
-- Date
-- Regular Expressions
-- Map
-- Set
-- Error
+The following primitives are omitted from storage. When a value of a property in an object, that property is also omitted. However, when in an array, they are serialised as `null`:
+
+- `undefined`
+- `BigInt`
+- `Infinity`
+- `NaN`
+- Symbols
+- Functions
+
+The following values are converted to an object (even when a primitive representation exists.) For most of these values, information loss will occur. It is assumed that Chrome serialises objects (where `typeof === "object"`) by only storing properties which are returned by [Object.getOwnPropertyNames](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyNames). This being the case, values which are normally serialisable into a primitive using `JSON.stringify` or `valueOf()` are instead serialised into `{}`:
+
+- `Date`
+- `RegEx`
+- `Set`
+- `Map`
 
 Class instances are serialised in the same way as objects (and as such, getters are ignored.)
 
-The following types will throw a [TypeError](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError) exception:
+The following types may throw a [TypeError](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError) exception:
 
-- [BigInt]
 - [ArrayBuffer] or any type where [ArrayBuffer.isView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer/isView) returns `true`, such as [TypedArray] or [DataView]
 
 # Writing your own serialiser
