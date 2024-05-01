@@ -38,7 +38,7 @@ The following types may throw a [TypeError](https://developer.mozilla.org/en-US/
 
 - [ArrayBuffer] or any type where [ArrayBuffer.isView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer/isView) returns `true`, such as [TypedArray] or [DataView]
 
-Chrome cannot serialise circular references and instead omits the property or replacing the array item with `null`.
+Circular references are omitted (when a property) or replacing with `null` (when in an array.)
 
 # Writing your own serialiser
 
