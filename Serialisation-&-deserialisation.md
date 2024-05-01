@@ -4,8 +4,8 @@ The serialisation behaviour of a [chrome.storage][StorageArea] is often inconsis
 
 The following primitives are serialised unchanged:
 
-- Number (including zero)
-- String (including empty strings)
+- Number, including zero
+- String, including empty strings
 - `true` and `false`
 - `null`
 
@@ -29,6 +29,8 @@ The following values are converted to an object (even when a primitive represent
 - `RegEx`
 - `Set`
 - `Map`
+- `new String()`
+- `new Number()`
 
 Class instances are serialised in the same way as objects (and as such, getters are ignored.)
 
