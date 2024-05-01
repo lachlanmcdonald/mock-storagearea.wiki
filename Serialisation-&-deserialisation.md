@@ -1,8 +1,6 @@
 # Serialisation in Chrome
 
-The serialisation behaviour of a [chrome.storage][StorageArea] is often inconsistent with other serialisation techniques (i.e. `JSON.stringify`) or when compared to the available documentation.
-
-__mock-storagearea__ will attempt to replicate the behaviours as observed in Chrome, as defined below:
+The serialisation behaviour of a [chrome.storage][StorageArea] is often inconsistent with other serialisation techniques (i.e. `JSON.stringify`.) __mock-storagearea__ will attempt to replicate the behaviours as observed in Chrome, as defined below:
 
 The following primitives are serialised unchanged:
 
