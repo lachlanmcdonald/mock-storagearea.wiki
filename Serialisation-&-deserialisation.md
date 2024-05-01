@@ -38,6 +38,8 @@ The following types may throw a [TypeError](https://developer.mozilla.org/en-US/
 
 - [ArrayBuffer] or any type where [ArrayBuffer.isView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer/isView) returns `true`, such as [TypedArray] or [DataView]
 
+Chrome cannot serialise circular references and instead omits the property or replacing the array item with `null`.
+
 # Writing your own serialiser
 
 You can change the serialiser and deserialiser functions on a per storage area basis during [initialisation](https://github.com/lachlanmcdonald/mock-storagearea/wiki/API#storage-areas). This is intended only for testing or handling serialisation/deserialising edge-cases which are not covered above. It should not be used for input sanitisation.
