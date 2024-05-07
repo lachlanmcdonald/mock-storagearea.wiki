@@ -1,7 +1,7 @@
 Normally, quotas are defined by the browser and not configurable by the extension. However, for testing purposes, the quota constraints can be overwritten during initialisation:
 
 ```ts
-const syncStorageArea = SyncStorageArea(null, {
+const syncStorageArea = createLocalStorageArea(null, {
 	MAX_ITEMS: 100,
 });
 ```
@@ -10,9 +10,9 @@ const syncStorageArea = SyncStorageArea(null, {
 
 **Notes**
 
-- Quotas are only enforced on operations which modify the _Storage Area_, such as `set()`, `clear()` or `remove()`. As such, it is possible to initialise a _Storage Area_ with an initial payload which already exceeds one or more quotas. Doing so will not throw an exception.
-- When an operation would exceed multiple quotas, only the first quota to be exceeded will throw an exception. There is no intended order to which exception is thrown first.
+- To disable a quota, set its value to `Infinity`
+- Quotas are only enforced on operations which modify the Storage Area, such as `set()`, `clear()` or `remove()`. As such, it is possible to initialise a Storage Area with an payload which exceeds one or more quotas. Doing so will not throw an exception.
+- When an operation exceeds multiple quotas, there is no order to which quota should be thrown first.
 - Time-based quotas are set to the local timezone.
 - `MAX_SUSTAINED_WRITE_OPERATIONS_PER_MINUTE` has no affect but included for completeness.
-- To disable a quota, set its value to `Infinity`
-- Quotes can be applied to any _Storage Area_, but logically you should only set a quota on a _Storage Area_ which would normally have that quota.
+- Quotes can be applied to any Storage Area, but logically you should only set a quota on a Storage Area which would normally have that quota.

@@ -3,16 +3,16 @@ Chrome provides the `chrome.storage.onChanged` mechanism to listen to changes to
 To do so, pass the active storage areas to the `onChangedFactory` function. You only need to pass storage areas which you are using, but may pass as few or as many as you choose:
 
 ```typescript
-import { onChangedFactory, LocalStorageArea, SyncStorageArea } from '@lachlanmcdonald/mock-storagearea';
+import { onChangedFactory, createLocalStorageArea, createSyncStorageArea } from '@lmcd/mock-storagearea';
 
-const localStorageArea = new LocalStorageArea();
-const syncStorageArea = new SyncStorageArea();
+const local = new createLocalStorageArea();
+const sync = new createSyncStorageArea();
 
 const chrome = {
 	storage: {
-		local: localStorageArea,
-		sync: syncStorageArea,
-		onChanged: onChangedFactory([ localStorageArea, syncStorageArea ]),
+		local,
+		sync,
+		onChanged: onChangedFactory([ local, sync ]),
 	},
 };
 ```
