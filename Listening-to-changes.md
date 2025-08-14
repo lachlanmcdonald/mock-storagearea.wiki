@@ -1,9 +1,9 @@
-Chrome provides the `chrome.storage.onChanged` mechanism to listen to changes to any of the storage area's which the extension has permission to access. **mock-storagearea** provides the same functionality, but it first must be initialised.
+Chrome provides the `chrome.storage.onChanged` mechanism to listen to changes to any of the storage areas which the extension has permission to access. **mock-storagearea** provides the same functionality, but it first must be initialised.
 
-To do so, pass the active storage areas to the `onChangedFactory` function. You only need to pass storage areas which you are using, but may pass as few or as many as you choose:
+To do so, pass the active storage areas to the `onChanged` function. You only need to pass storage areas which you are using, but may pass as few or as many as you choose:
 
 ```typescript
-import { onChangedFactory, createLocalStorageArea, createSyncStorageArea } from '@lmcd/mock-storagearea';
+import { onChanged, createLocalStorageArea, createSyncStorageArea } from '@lmcd/mock-storagearea';
 
 const local = new createLocalStorageArea();
 const sync = new createSyncStorageArea();
@@ -12,7 +12,7 @@ const chrome = {
 	storage: {
 		local,
 		sync,
-		onChanged: onChangedFactory([ local, sync ]),
+		onChanged: onChanged({ local, sync }),
 	},
 };
 ```
@@ -49,4 +49,4 @@ chrome.storage.onChanged.removeListener(callback);
 
 ## Notes
 
-- `onChangedFactory()` will return an `EventTarget` instance with the additional `addListener` and `removeListener` methods. The similar sounding `addEventListener`, `removeEventListener`, `dispatch` and `dispatchEvent` should be ignored, as these do not appear on the Chrome API.
+- `onChanged()` will return an `EventTarget` instance with the additional `addListener` and `removeListener` methods. The similar sounding `addEventListener`, `removeEventListener`, `dispatch` and `dispatchEvent` should be ignored, as these do not appear on the Chrome API.
