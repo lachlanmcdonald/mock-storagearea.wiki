@@ -1,1 +1,3 @@
-Welcome to the mock-storagearea wiki!
+Thise wiki provides additional documentation regarding the usage of the **@lmcd/mock-storagearea** package, debugging and development, and any implementation details which might be important.
+
+For the most part, **@lmcd/mock-storagearea** is intended as a drop-in replacement for `chrome.storage`. Besides initialisation of the classes, the storage areas function identically to those provided by Chrome and browsers which implement the same `StorageArea` API.
