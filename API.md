@@ -15,7 +15,7 @@ const local = createLocalStorageArea();
 const managed = createManagedStorageArea();
 const sync = createSyncStorageArea();
 ```
-The only difference between these _Storage Area's_ are the permissions and quotas which are enforced. As these are mocked interfaces, they do not make any assumptions about the persistence of data. You will need to manage reading and writing the state if you wish to retain the data between executions. 
+The only difference between these _Storage Area's_ are the permissions and quotas which are enforced. As these are mocked interfaces, they do not make any assumptions about the persistence of data. You will need to manage reading and writing the state if you wish to retain the data between uses. 
 
 - Storage Areas created with `createSessionStorageArea()` and `createLocalStorageArea()` are functionally identical and both implement a quota on the entire storage area.
 - Storage Areas created with `createSyncStorageArea()` will enforce the most restrictive quotas; including a per-item quota, maximum number of items, and limits on the number of write operations per minute and hour.
