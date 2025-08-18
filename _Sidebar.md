@@ -1,4 +1,4 @@
-- [Summary](Summary)
+- [Home](Home)
 - [API](API)
 - Examples
   - [Adjusting quotas](Adjusting-quotas)
