@@ -1,0 +1,7 @@
+- [API](API)
+- Examples
+  - [Adjusting quotas](Adjusting-quotas)
+  - [Listening to changes](Listening-to-changes)
+- Notes
+  - [Serialisation & deserialisation](Serialisation-&-deserialisation)
+  - [Storage size](Storage-size)
