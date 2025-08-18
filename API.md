@@ -1,6 +1,6 @@
-> For the most part, the **mock-storagearea** utilises the same API as Chrome's [StorageArea] and can be used as such.
+For the most part, the **mock-storagearea** utilises the same API as Chrome's [StorageArea] and can be used as such.
 
-# Storage Areas
+# Setup
 
 **mock-storagearea** provides the four factories, one for each Storage Area implementation:
 
@@ -15,13 +15,21 @@ const local = createLocalStorageArea();
 const managed = createManagedStorageArea();
 const sync = createSyncStorageArea();
 ```
-The only difference between these _Storage Area's_ are the permissions and quotas which are enforced. As these are mocked interfaces, they do not make any assumptions about the persistence of data. You will need to manage reading and writing the state if you wish to retain the data between uses. 
+The only difference between these _Storage Area's_ are the permissions and quotas which are enforced.
 
 - Storage Areas created with `createSessionStorageArea()` and `createLocalStorageArea()` are functionally identical and both include quotes.
 - Storage Areas created with `createSyncStorageArea()` will enforce the most restrictive quotas; including a per-item quota, maximum number of items, and limits on the number of write operations per minute and hour.
 - Storage Areas created with `createManagedStorageArea()` are read-only and any attempt to mutate the storage will throw an error. As such, the contents of this Storage Area must be specified during initialisation and quotas have no effect.
 
-The above factories all utilise `createStorageArea()`, which can be used to create a generic Storage Area (unlimited quota and no other restrictions.)
+> [!IMPORTANT]
+> As these are mocked interfaces, they do not make any assumptions about the persistence of data. You will need to manage reading and writing the state if you wish to retain the data between uses.
+ 
+> [!NOTE]
+> Storage Areas are not class instances, and cannot be extended.
+
+## createStorageArea
+
+The above factories all utilise `createStorageArea()`, which can be used to create your own a generic Storage Area if so desired. By default, this will have unlimited quota and no other restrictions.
 
 ```ts
 import { createStorageArea } from '@lmcd/mock-storagearea';
