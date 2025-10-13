@@ -23,7 +23,7 @@ The following primitives are omitted from storage. When a value of a property in
 - Symbols
 - Functions
 
-The following values are converted to an object (even when a primitive representation exists.) For most of these values, information loss will occur. It is assumed that Chrome serialises objects (where `typeof === "object"`) by only storing properties which are returned by [Object.getOwnPropertyNames](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyNames). This being the case, values which are normally serialisable into a primitive using `JSON.stringify` or `valueOf()` are instead serialised into `{}`:
+The following values are converted to an object (even when a primitive representation exists.) For most of these values, information loss will occur. It is assumed that Chrome serialises objects (where `typeof === "object"`) by only storing properties which are returned by [Object.getOwnPropertyNames()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyNames). This being the case, values which are normally serialisable into a primitive using `JSON.stringify` or `valueOf()` are instead serialised into `{}`:
 
 - `Date`
 - `RegEx`
