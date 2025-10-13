@@ -47,8 +47,8 @@ You can change the serialiser and deserialiser functions on a per storage area b
 The `SerialiserFunction` and `DeserialiserFunction` have the following signatures:
 
 ```ts
-type SerialiserFunction = (value: unknown, parentIsArray?: boolean, parentIsObject?: boolean) => string | null
-type DeserialiserFunction = (value: string) => any
+export type SerialiseFunction = (value: unknown, parentIsArray?: boolean, parentIsObject?: boolean, seenObjects?: Set<unknown> | null) => string | null;
+export type StorageChangeCallback = (changes: Record<string, chrome.storage.StorageChange>, areaName?: string) => void;
 ```
 
 `SerialiserFunction` accepts a value to serialise, `value`, and a flag as to whether that value is an immediate element of an array (`parentIsArray`) or an immediate property on an object (`parentIsObject`). The `SerialiserFunction` must return either a string or `null`:
