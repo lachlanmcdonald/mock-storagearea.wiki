@@ -42,23 +42,25 @@ const area = createStorageArea();
 Chrome's Storage Area are initialised with the extension, based on the extension's permissions, and do not accept any configuration. However, for testing and development purposes, you can override some of the **mock-storagearea** internals during initialisation:
 
 ```ts
-       createStorageArea(initialStore?: Store | null, quotas?: Partial<Quotas>)
-createSessionStorageArea(initialStore?: Store | null, quotas?: Partial<Quotas>)
-  createLocalStorageArea(initialStore?: Store | null, quotas?: Partial<Quotas>)
-   createSyncStorageArea(initialStore?: Store | null, quotas?: Partial<Quotas>)
-createManagedStorageArea(initialStore?: Store | null, quotas?: Partial<Quotas>)
+       createStorageArea(initialStore?: InternalStore, quotas?: Partial<Quotas>)
+createSessionStorageArea(initialStore?: InternalStore, quotas?: Partial<Quotas>)
+  createLocalStorageArea(initialStore?: InternalStore, quotas?: Partial<Quotas>)
+   createSyncStorageArea(initialStore?: InternalStore, quotas?: Partial<Quotas>)
+createManagedStorageArea(initialStore?: InternalStore, quotas?: Partial<Quotas>)
 ```
 
-- `initialStore`: Specifies the initial store to use. If `null`, an empty store will be created. The provided value must be an instance of [Store](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/Store.ts).
+- `initialStore`: Specifies the initial store to use. If `null`, an empty store will be created. The provided value must be an implement [InternalStore](https://github.com/lachlanmcdonald/mock-storagearea/blob/837e5eec91abc017bfac9d734d55b5a1932aa83a/src/Types.ts#L57) (see [MapStore](https://github.com/lachlanmcdonald/mock-storagearea/blob/main/src/MapStore.ts) for implementation.)
 - `quota`: Overwrites the [quota constraints][quota] on the storage. These values are merged on top of the existing default quotas. For that reason, you only need to specify the quotas you wish to change. See: [Adjusting quotas](Adjusting-quotas). 
 
 ### Pre-populating data
 
-```ts
-import { serialise, Store, createLocalStorageArea } from '@lmcd/mock-storagearea';
+By default, __mock-storagearea__  uses a simple interface (`MapStore`) where changes are stored on a `Map` per storage area. This data is not retained between invocations. However, `MapStore` can be initialised with an existing `Map`.
 
-// Specify a pre-populated store.
-const store = new Store([
+```ts
+import { serialise, MapStore, createLocalStorageArea } from '@lmcd/mock-storagearea';
+
+// Specify a pre-populated MapStore.
+const store = new MapStore([
   [ 'a', serialise(123) ],
   [ 'b', serialise(123) ],
   [ 'c', serialise(123) ],
@@ -67,37 +69,12 @@ const store = new Store([
 const local = createLocalStorageArea(store);
 ```
 
+If you wish to synchronise data between the storage area and some other storage, such as `localStorage` or `IndexedDB`, you will need to [implement your own store using the InternalStorage interface](https://github.com/lachlanmcdonald/mock-storagearea/wiki/InternalStorage).
+
 ### Adjusting quotas.
 
 See: [Adjusting quotas](Adjusting-quotas). 
-
-# Store
-
-A __Store__ is the internal storage of the Storage Area. As the internal storage is not defined, this implementation is specific to __mock-storagearea__ and may change in the future.
-
-## Constructor
-
-```typescript
-constructor(payload?: Iterable<any>,
-            serialiser?: SerialiserFunction,
-            deserialiser?: DeserialiserFunction)
-```
-
-- `payload`: Values used to pre-populate the __Store__. Any iterable accepted by [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) can be used. Values must be serialised or you may encounter errors when they are deserialised. To serialise a value, use [serialise()][serialise].
-- `serialiser`: The function used to [serialise values][serialisation-deserialisation] before being stored in the storage area. If omitted, the [default serialiser][serialise] is used. If a non-default serialiser is used, the [storage size calculations](https://github.com/lachlanmcdonald/mock-storagearea/wiki/Storage-size) may be incorrect.
-- `deserialiser`: The function used to [deserialise values][serialisation-deserialisation] values as they are retrieved from the storage area. If omitted, the [default deserialiser][serialise] is used.
-
-```typescript
-import { Store, serialise } from '@lmcd/mock-storagearea';
-
-// Specify a pre-populated store.
-const store = new Store([
-  [ 'a', serialise(123) ],
-  [ 'b', serialise(123) ],
-  [ 'c', serialise(123) ],
-]);
-```
-
+#
 # onChanged
 
 To stimulated the behaviour of `chrome.storage.onChanged` and listen for changes to one or more storage areas, use the `onChangedFactory` utility function.
