@@ -5,4 +5,5 @@
   - [Listening to changes](Listening-to-changes)
 - Notes
   - [Serialisation & deserialisation](Serialisation-&-deserialisation)
+  - [InternalStorage](InternalStorage)
   - [Storage size](Storage-size)
